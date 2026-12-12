@@ -13,6 +13,10 @@
         font-family: "Segoe UI", sans-serif;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         background: #fff8fb;
         color: #25202a;
@@ -22,30 +26,31 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 20px 7%;
-        background: white;
+        padding: 18px 7%;
+        background: #fff;
         box-shadow: 0 3px 15px #00000008;
         position: sticky;
         top: 0;
-        z-index: 10;
+        z-index: 20;
       }
 
       .logo {
         font-size: 27px;
-        font-weight: bold;
+        font-weight: 800;
         color: #e63885;
       }
 
       nav {
         display: flex;
-        gap: 25px;
+        gap: 20px;
         align-items: center;
+        flex-wrap: wrap;
       }
 
       nav a {
         text-decoration: none;
         color: #444;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
       }
 
@@ -59,17 +64,17 @@
         justify-content: space-between;
         padding: 70px 7%;
         background: linear-gradient(120deg, #ffe1ef, #f5e8ff);
-        min-height: 480px;
+        min-height: 470px;
         gap: 30px;
       }
 
       .hero-content {
-        max-width: 550px;
+        max-width: 560px;
       }
 
       .hero h1 {
-        font-size: 52px;
-        line-height: 1.2;
+        font-size: clamp(36px, 5vw, 54px);
+        line-height: 1.15;
         margin-bottom: 20px;
       }
 
@@ -80,33 +85,34 @@
       .hero p {
         font-size: 18px;
         color: #666;
-        margin-bottom: 30px;
+        margin-bottom: 28px;
         line-height: 1.7;
-      }
-
-      .btn {
-        padding: 14px 28px;
-        border: none;
-        border-radius: 30px;
-        background: #e63885;
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      .btn:hover {
-        background: #bd2369;
-        transform: translateY(-3px);
       }
 
       .hero img {
         width: 43%;
         max-width: 480px;
-        height: 380px;
+        height: 360px;
         object-fit: cover;
         border-radius: 25px;
         box-shadow: 0 15px 40px #d58ab344;
+      }
+
+      .btn {
+        padding: 13px 25px;
+        border: none;
+        border-radius: 30px;
+        background: #e63885;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+
+      .btn:hover {
+        background: #bd2369;
+        transform: translateY(-2px);
       }
 
       section {
@@ -115,40 +121,42 @@
 
       .section-title {
         text-align: center;
-        margin-bottom: 40px;
+        margin-bottom: 35px;
       }
 
       .section-title h2 {
-        font-size: 35px;
+        font-size: clamp(27px, 3.5vw, 36px);
         margin-bottom: 10px;
       }
 
       .section-title p {
         color: #777;
+        line-height: 1.5;
       }
 
-      .modules {
+      .modules,
+      .outfits {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 25px;
+        gap: 24px;
       }
 
       .card {
-        background: white;
+        background: #fff;
         border-radius: 20px;
         overflow: hidden;
         box-shadow: 0 8px 25px #0000000b;
-        transition: 0.3s;
+        transition: 0.25s;
       }
 
       .card:hover {
-        transform: translateY(-8px);
+        transform: translateY(-6px);
         box-shadow: 0 15px 35px #e6388520;
       }
 
       .card img {
         width: 100%;
-        height: 220px;
+        height: 210px;
         object-fit: cover;
       }
 
@@ -157,54 +165,54 @@
       }
 
       .card h3 {
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         font-size: 21px;
       }
 
       .card p {
         color: #777;
         line-height: 1.6;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .card button {
         background: #ffe3ef;
         color: #d52c78;
         border: none;
-        padding: 11px 20px;
+        padding: 11px 18px;
         border-radius: 20px;
         cursor: pointer;
-        font-weight: bold;
+        font-weight: 700;
       }
 
       .card button:hover {
         background: #e63885;
-        color: white;
+        color: #fff;
       }
 
-      #recommendations {
+      #recommendations,
+      #personality,
+      #celebrity,
+      #trending {
         background: #fff0f6;
       }
 
       .controls {
         text-align: center;
-        margin-bottom: 35px;
+        margin: 0 auto 30px;
+        max-width: 850px;
       }
 
-      select {
-        padding: 13px;
-        margin: 10px;
+      select,
+      input {
+        padding: 12px;
+        margin: 8px;
         border: 1px solid #e7b5ce;
         border-radius: 12px;
         background: white;
         font-size: 15px;
         min-width: 190px;
-      }
-
-      .outfits {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 25px;
+        max-width: 100%;
       }
 
       .outfit-card {
@@ -218,6 +226,7 @@
         width: 100%;
         height: 270px;
         object-fit: cover;
+        background: #f7e8ef;
       }
 
       .outfit-info {
@@ -225,27 +234,48 @@
       }
 
       .outfit-info h3 {
-        margin-bottom: 10px;
+        margin-bottom: 9px;
       }
 
       .outfit-info p {
         color: #777;
-        line-height: 1.5;
+        line-height: 1.55;
+        margin-bottom: 12px;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        color: #b32468;
+        background: #ffe5f0;
+        padding: 5px 9px;
+        border-radius: 15px;
+        margin-bottom: 10px;
       }
 
       .favorite-btn {
-        margin-top: 15px;
-        padding: 10px 18px;
+        margin-top: 7px;
+        padding: 10px 16px;
         border-radius: 20px;
         background: #ffe4ef;
         border: none;
         color: #e63885;
         cursor: pointer;
+        font-weight: 700;
       }
 
       .favorite-btn:hover {
         background: #e63885;
         color: white;
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 25px;
+        color: #777;
+        background: white;
+        border-radius: 15px;
       }
 
       footer {
@@ -258,13 +288,12 @@
       @media (max-width: 800px) {
         header {
           flex-direction: column;
-          gap: 20px;
+          gap: 16px;
         }
 
         nav {
-          flex-wrap: wrap;
           justify-content: center;
-          gap: 15px;
+          gap: 13px;
         }
 
         .hero {
@@ -272,40 +301,43 @@
           text-align: center;
         }
 
-        .hero h1 {
-          font-size: 38px;
-        }
-
         .hero img {
           width: 100%;
-          height: 300px;
+          height: 290px;
         }
       }
     </style>
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
       <div class="logo">Fashion AI ✨</div>
 
       <nav>
         <a href="#home">Home</a>
         <a href="#modules">Explore</a>
-        <a href="#recommendations">Outfits</a>
+        <a href="#recommendations">Occasion</a>
+        <a href="#personality">Personality</a>
+        <a href="#celebrity">Celebrity</a>
         <a href="#trending">Trending</a>
         <a href="#favorites">Favorites ❤️</a>
       </nav>
     </header>
 
+    <!-- HOME SECTION -->
     <div class="hero" id="home">
       <div class="hero-content">
         <h1>Discover Your <span>Perfect Style</span></h1>
+
         <p>
-          Your personal fashion assistant. Explore stunning outfits, discover
-          your style, and get personalized recommendations for every occasion.
+          Your personal fashion assistant. Find outfits for every occasion,
+          express your personality, explore celebrity-inspired looks, and save
+          styles you love.
         </p>
-        <button class="btn" onclick="scrollToOutfits()">
-          Explore Outfits →
+
+        <button class="btn" onclick="scrollToSection('modules')">
+          Explore Fashion Modules →
         </button>
       </div>
 
@@ -315,50 +347,79 @@
       />
     </div>
 
+    <!-- EXPLORE MODULES -->
     <section id="modules">
       <div class="section-title">
-        <h2>Explore Your Fashion World</h2>
-        <p>Everything you need to discover your unique style</p>
+        <h2>Explore Your Fashion World 💖</h2>
+        <p>Choose a module and discover a look that suits you</p>
       </div>
 
       <div class="modules">
         <div class="card">
           <img
             src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+            alt="Personal fashion"
           />
+
           <div class="card-content">
-            <h3>Personality & Celebrity</h3>
+            <h3>Personality Style</h3>
             <p>
-              Discover outfits inspired by your personality, fashion
-              preferences, and favorite celebrities.
+              Get outfit ideas based on your personality and preferred fashion
+              vibe.
             </p>
-            <button onclick="showStyle()">Discover Style →</button>
+            <button onclick="scrollToSection('personality')">
+              Find My Style →
+            </button>
           </div>
         </div>
 
         <div class="card">
           <img
             src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+            alt="Celebrity inspired fashion"
           />
+
           <div class="card-content">
-            <h3>Occasion Finder</h3>
+            <h3>Celebrity Style</h3>
             <p>
-              Find the perfect outfit for college, parties, weddings,
-              interviews, and festivals.
+              Explore outfit inspiration based on the style of your favorite
+              celebrity.
             </p>
-            <button onclick="scrollToOutfits()">Find Outfit →</button>
+            <button onclick="scrollToSection('celebrity')">
+              Explore Celebrity Looks →
+            </button>
           </div>
         </div>
 
-        <div class="card" id="trending">
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+            alt="Occasion outfit"
+          />
+
+          <div class="card-content">
+            <h3>Occasion Finder</h3>
+            <p>
+              Find suitable outfits for college, parties, weddings, interviews,
+              and festivals.
+            </p>
+            <button onclick="scrollToSection('recommendations')">
+              Find an Outfit →
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
           <img
             src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80"
+            alt="Fashion trends"
           />
+
           <div class="card-content">
             <h3>Trending Fashion</h3>
             <p>
-              Explore stylish looks, fashion inspiration, and popular outfit
-              collections.
+              Browse trend-inspired looks, outfit collections, and fresh styling
+              ideas.
             </p>
             <button onclick="showTrending()">Explore Trends →</button>
           </div>
@@ -367,23 +428,33 @@
         <div class="card">
           <img
             src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80"
+            alt="Saved outfits"
           />
+
           <div class="card-content">
-            <h3>My Favorites</h3>
-            <p>
-              Save your favorite outfits and create your own personal fashion
-              collection.
-            </p>
-            <button onclick="showFavorites()">View Favorites →</button>
+            <h3>My Favorites ❤️</h3>
+            <p>Save, view, and manage your favorite outfit recommendations.</p>
+            <button
+              onclick="
+                scrollToSection('favorites');
+                showFavorites();
+              "
+            >
+              View Favorites →
+            </button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- OCCASION BASED RECOMMENDATIONS -->
     <section id="recommendations">
       <div class="section-title">
-        <h2>Find Your Perfect Outfit 💖</h2>
-        <p>Choose your occasion and discover matching fashion ideas</p>
+        <h2>Occasion-Based Outfit Finder 👗</h2>
+        <p>
+          Select your occasion and fashion preference to get matching outfit
+          ideas
+        </p>
       </div>
 
       <div class="controls">
@@ -395,7 +466,7 @@
           <option value="festival">Festival</option>
         </select>
 
-        <select id="style">
+        <select id="occasionStyle">
           <option value="casual">Casual</option>
           <option value="western">Western</option>
           <option value="traditional">Traditional</option>
@@ -403,23 +474,100 @@
           <option value="trendy">Trendy</option>
         </select>
 
-        <button class="btn" onclick="recommendOutfits()">
+        <button class="btn" onclick="recommendOccasion()">
           Get Recommendations ✨
         </button>
       </div>
 
-      <div class="outfits" id="outfitResults"></div>
+      <div class="outfits" id="occasionResults"></div>
     </section>
 
+    <!-- PERSONALITY BASED STYLE -->
+    <section id="personality">
+      <div class="section-title">
+        <h2>Personality-Based Style 🌷</h2>
+        <p>Choose the vibe that feels most like you</p>
+      </div>
+
+      <div class="controls">
+        <select id="personalityType">
+          <option value="minimal">Minimal & Calm</option>
+          <option value="bold">Bold & Confident</option>
+          <option value="creative">Creative & Artistic</option>
+          <option value="romantic">Soft & Elegant</option>
+          <option value="sporty">Active & Sporty</option>
+        </select>
+
+        <select id="personalityOccasion">
+          <option value="everyday">Everyday</option>
+          <option value="college">College</option>
+          <option value="party">Party</option>
+          <option value="formal">Formal</option>
+        </select>
+
+        <button class="btn" onclick="recommendPersonality()">
+          Discover My Personality Style ✨
+        </button>
+      </div>
+
+      <div class="outfits" id="personalityResults"></div>
+    </section>
+
+    <!-- CELEBRITY INSPIRED STYLE -->
+    <section id="celebrity">
+      <div class="section-title">
+        <h2>Celebrity-Inspired Style ⭐</h2>
+        <p>
+          Select a celebrity style inspiration and explore outfit ideas inspired
+          by their fashion vibe
+        </p>
+      </div>
+
+      <div class="controls">
+        <select id="celebrityName">
+          <option value="korean">Korean Pop / K-Drama Inspired</option>
+          <option value="bollywood">Bollywood Glam Inspired</option>
+          <option value="hollywood">Hollywood Chic Inspired</option>
+          <option value="street">Celebrity Street Style</option>
+          <option value="classic">Classic Red-Carpet Inspired</option>
+        </select>
+
+        <select id="celebrityOccasion">
+          <option value="casual">Casual</option>
+          <option value="college">College</option>
+          <option value="party">Party</option>
+          <option value="festive">Festive</option>
+        </select>
+
+        <button class="btn" onclick="recommendCelebrity()">
+          Get Celebrity-Inspired Looks ✨
+        </button>
+      </div>
+
+      <div class="outfits" id="celebrityResults"></div>
+    </section>
+
+    <!-- TRENDING FASHION -->
+    <section id="trending">
+      <div class="section-title">
+        <h2>Trending Fashion Collection 🔥</h2>
+        <p>Trend-inspired looks and popular styling ideas to explore</p>
+      </div>
+
+      <div class="outfits" id="trendingResults"></div>
+    </section>
+
+    <!-- FAVORITES -->
     <section id="favorites">
       <div class="section-title">
         <h2>My Favorite Outfits ❤️</h2>
-        <p>Your personally saved fashion collection</p>
+        <p>Your saved fashion collection — add or remove looks anytime</p>
       </div>
 
       <div class="outfits" id="favoriteResults"></div>
     </section>
 
+    <!-- FOOTER -->
     <footer>
       <h3>Fashion AI ✨</h3>
       <p style="margin-top: 10px">
@@ -428,339 +576,544 @@
       <p style="margin-top: 10px">MCA Mini Project | 2026</p>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script>
-      const outfitData = {
-        college: {
-          casual: [
-            {
-              name: "Casual College Chic",
-              desc: "Comfortable jeans paired with a pastel top and sneakers.",
-              img: "photo-1483985988355-763728e1935b",
-            },
-            {
-              name: "Everyday Minimal",
-              desc: "A simple shirt, straight-fit trousers, and a tote bag.",
-              img: "photo-1490481651871-ab68de25d43d",
-            },
-          ],
+      // IMAGE FUNCTION
+      const image = (id) =>
+        `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
 
-          western: [
-            {
-              name: "Western Campus Look",
-              desc: "Trendy top with denim and stylish accessories.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
+      // OCCASION BASED OUTFIT DATA
+      const catalog = {
+        college: [
+          {
+            name: "Casual College Chic",
+            desc: "Pastel top, straight-fit denim, sneakers, and a practical tote.",
+            img: "photo-1483985988355-763728e1935b",
+            styles: ["casual", "western", "trendy"],
+          },
+          {
+            name: "Everyday Minimal",
+            desc: "A crisp shirt, neutral trousers, and simple accessories.",
+            img: "photo-1490481651871-ab68de25d43d",
+            styles: ["casual", "formal", "minimal"],
+          },
+          {
+            name: "Comfortable Ethnic Campus Look",
+            desc: "A breathable kurti, relaxed pants, and understated earrings.",
+            img: "photo-1610030469983-98e550d6193c",
+            styles: ["traditional", "casual"],
+          },
+        ],
 
-          traditional: [
-            {
-              name: "Elegant College Ethnic",
-              desc: "A comfortable kurti with leggings and simple earrings.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
+        party: [
+          {
+            name: "Chic Party Look",
+            desc: "A stylish top with relaxed jeans, statement accessories, and heels.",
+            img: "photo-1539109136881-3be0616acf4b",
+            styles: ["casual", "western", "bold"],
+          },
+          {
+            name: "Glam Evening Outfit",
+            desc: "A sleek dress with a polished silhouette and elegant accessories.",
+            img: "photo-1496747611176-843222e1e57c",
+            styles: ["western", "trendy", "romantic"],
+          },
+          {
+            name: "Party Ethnic Glam",
+            desc: "A festive ethnic outfit with statement jewelry and coordinated colors.",
+            img: "photo-1610030469983-98e550d6193c",
+            styles: ["traditional", "bold"],
+          },
+        ],
 
-          formal: [
-            {
-              name: "Smart Campus Formal",
-              desc: "A crisp shirt with tailored trousers and loafers.",
-              img: "photo-1485230895905-ec40ba36b9bc",
-            },
-          ],
+        wedding: [
+          {
+            name: "Elegant Wedding Guest",
+            desc: "A graceful festive outfit with delicate accessories and rich colors.",
+            img: "photo-1610030469983-98e550d6193c",
+            styles: ["traditional", "romantic"],
+          },
+          {
+            name: "Modern Wedding Chic",
+            desc: "A sophisticated dress with refined details and a classy finish.",
+            img: "photo-1496747611176-843222e1e57c",
+            styles: ["western", "formal", "minimal"],
+          },
+          {
+            name: "Festive Fusion Style",
+            desc: "A modern fusion look combining traditional details and contemporary styling.",
+            img: "photo-1539109136881-3be0616acf4b",
+            styles: ["trendy", "bold"],
+          },
+        ],
 
-          trendy: [
-            {
-              name: "Trendy Campus Outfit",
-              desc: "A fashionable co-ord look with sneakers.",
-              img: "photo-1496747611176-843222e1e57c",
-            },
-          ],
-        },
+        interview: [
+          {
+            name: "Classic Interview Formal",
+            desc: "A tailored blazer, formal shirt, straight trousers, and neat shoes.",
+            img: "photo-1485230895905-ec40ba36b9bc",
+            styles: ["formal", "minimal"],
+          },
+          {
+            name: "Smart Professional",
+            desc: "A clean blouse with tailored pants and subtle accessories.",
+            img: "photo-1490481651871-ab68de25d43d",
+            styles: ["formal", "western"],
+          },
+          {
+            name: "Professional Ethnic",
+            desc: "A neatly styled kurta with formal pants and simple footwear.",
+            img: "photo-1610030469983-98e550d6193c",
+            styles: ["traditional", "formal"],
+          },
+        ],
 
-        party: {
-          casual: [
-            {
-              name: "Casual Party Look",
-              desc: "A stylish top with relaxed jeans and fashionable heels.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
-
-          western: [
-            {
-              name: "Glam Western Look",
-              desc: "A chic dress with elegant accessories.",
-              img: "photo-1496747611176-843222e1e57c",
-            },
-          ],
-
-          traditional: [
-            {
-              name: "Party Ethnic Glam",
-              desc: "A stylish ethnic outfit with statement jewelry.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          formal: [
-            {
-              name: "Elegant Evening",
-              desc: "A classy evening outfit with a structured silhouette.",
-              img: "photo-1485230895905-ec40ba36b9bc",
-            },
-          ],
-
-          trendy: [
-            {
-              name: "Trending Party Style",
-              desc: "A fashionable modern outfit with bold accessories.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
-        },
-
-        wedding: {
-          casual: [
-            {
-              name: "Wedding Guest Comfort",
-              desc: "An elegant lightweight outfit with delicate accessories.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          western: [
-            {
-              name: "Western Wedding Guest",
-              desc: "An elegant evening dress with classy accessories.",
-              img: "photo-1496747611176-843222e1e57c",
-            },
-          ],
-
-          traditional: [
-            {
-              name: "Traditional Wedding Elegance",
-              desc: "A beautiful saree or embellished ethnic outfit.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          formal: [
-            {
-              name: "Wedding Formal Chic",
-              desc: "An elegant structured outfit in a rich festive shade.",
-              img: "photo-1485230895905-ec40ba36b9bc",
-            },
-          ],
-
-          trendy: [
-            {
-              name: "Modern Wedding Glam",
-              desc: "A contemporary festive look with statement accessories.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
-        },
-
-        interview: {
-          casual: [
-            {
-              name: "Neat Interview Look",
-              desc: "A modest blouse with clean tailored trousers.",
-              img: "photo-1485230895905-ec40ba36b9bc",
-            },
-          ],
-
-          western: [
-            {
-              name: "Professional Western",
-              desc: "A blazer with formal trousers and closed-toe shoes.",
-              img: "photo-1490481651871-ab68de25d43d",
-            },
-          ],
-
-          traditional: [
-            {
-              name: "Professional Ethnic",
-              desc: "A neatly styled kurta with formal pants.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          formal: [
-            {
-              name: "Classic Interview Formal",
-              desc: "A tailored blazer, formal shirt, and straight trousers.",
-              img: "photo-1485230895905-ec40ba36b9bc",
-            },
-          ],
-
-          trendy: [
-            {
-              name: "Modern Professional",
-              desc: "A contemporary smart-casual blazer and trousers.",
-              img: "photo-1490481651871-ab68de25d43d",
-            },
-          ],
-        },
-
-        festival: {
-          casual: [
-            {
-              name: "Festive Casual",
-              desc: "A vibrant kurti with comfortable pants and accessories.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          western: [
-            {
-              name: "Fusion Festival Look",
-              desc: "A modern fusion outfit with colorful accessories.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
-
-          traditional: [
-            {
-              name: "Traditional Festive Glam",
-              desc: "A colorful saree or festive ethnic ensemble.",
-              img: "photo-1610030469983-98e550d6193c",
-            },
-          ],
-
-          formal: [
-            {
-              name: "Elegant Festival Style",
-              desc: "An elegant outfit with rich colors and subtle accessories.",
-              img: "photo-1496747611176-843222e1e57c",
-            },
-          ],
-
-          trendy: [
-            {
-              name: "Trendy Festive Fusion",
-              desc: "A fashionable fusion ensemble with statement jewelry.",
-              img: "photo-1539109136881-3be0616acf4b",
-            },
-          ],
-        },
+        festival: [
+          {
+            name: "Traditional Festive Glam",
+            desc: "A colorful festive ensemble with coordinated jewelry and celebratory details.",
+            img: "photo-1610030469983-98e550d6193c",
+            styles: ["traditional", "bold", "romantic"],
+          },
+          {
+            name: "Modern Fusion Festival",
+            desc: "A vibrant fusion outfit mixing contemporary cuts and traditional accents.",
+            img: "photo-1539109136881-3be0616acf4b",
+            styles: ["western", "trendy", "creative"],
+          },
+          {
+            name: "Elegant Festival Style",
+            desc: "A graceful outfit in rich colors with subtle statement accessories.",
+            img: "photo-1496747611176-843222e1e57c",
+            styles: ["formal", "minimal", "romantic"],
+          },
+        ],
       };
 
-      function recommendOutfits() {
-        const occasion = document.getElementById("occasion").value;
-        const style = document.getElementById("style").value;
+      // PERSONALITY BASED OUTFIT DATA
+      const personalityData = {
+        minimal: [
+          {
+            name: "Minimal Everyday Look",
+            desc: "Neutral shades, clean lines, a simple shirt, straight trousers, and subtle accessories.",
+            img: "photo-1490481651871-ab68de25d43d",
+          },
+          {
+            name: "Soft Campus Essentials",
+            desc: "A pastel top, classic denim, comfortable shoes, and a neat tote.",
+            img: "photo-1483985988355-763728e1935b",
+          },
+        ],
 
-        const outfits = outfitData[occasion][style];
+        bold: [
+          {
+            name: "Confident Statement Look",
+            desc: "A standout silhouette, strong color accents, bold accessories, and confident styling.",
+            img: "photo-1539109136881-3be0616acf4b",
+          },
+          {
+            name: "Glam Power Outfit",
+            desc: "A modern party-ready outfit with statement details and a polished finish.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+        ],
 
-        const results = document.getElementById("outfitResults");
+        creative: [
+          {
+            name: "Creative Mix-and-Match",
+            desc: "Play with layers, contrasting textures, unique accessories, and expressive colors.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+          {
+            name: "Artistic Fusion Look",
+            desc: "A contemporary outfit with an unexpected combination of prints and silhouettes.",
+            img: "photo-1539109136881-3be0616acf4b",
+          },
+        ],
 
-        results.innerHTML = "";
+        romantic: [
+          {
+            name: "Soft & Elegant Look",
+            desc: "Flowing shapes, delicate details, soft colors, and graceful accessories.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+          {
+            name: "Graceful Ethnic Style",
+            desc: "A refined ethnic outfit with light embellishments and elegant jewelry.",
+            img: "photo-1610030469983-98e550d6193c",
+          },
+        ],
 
-        outfits.forEach((outfit, index) => {
-          results.innerHTML += `
-        <div class="outfit-card">
+        sporty: [
+          {
+            name: "Sporty Everyday Fit",
+            desc: "A comfortable tee, relaxed joggers or denim, sneakers, and a practical bag.",
+            img: "photo-1483985988355-763728e1935b",
+          },
+          {
+            name: "Active Street Style",
+            desc: "A relaxed layered look with easy movement and a fresh streetwear feel.",
+            img: "photo-1490481651871-ab68de25d43d",
+          },
+        ],
+      };
 
-            <img src="https://images.unsplash.com/${outfit.img}?auto=format&fit=crop&w=800&q=80">
+      // CELEBRITY INSPIRED OUTFIT DATA
+      const celebrityData = {
+        korean: [
+          {
+            name: "K-Style Soft Casual",
+            desc: "A clean, layered casual look with soft colors, relaxed tailoring, and minimal accessories.",
+            img: "photo-1490481651871-ab68de25d43d",
+          },
+          {
+            name: "K-Drama Elegant Look",
+            desc: "A polished, graceful outfit with a refined silhouette and understated styling.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+        ],
 
-            <div class="outfit-info">
+        bollywood: [
+          {
+            name: "Bollywood Glam Look",
+            desc: "A glamorous outfit with rich colors, statement jewelry, and a party-ready finish.",
+            img: "photo-1539109136881-3be0616acf4b",
+          },
+          {
+            name: "Bollywood Festive Chic",
+            desc: "A stylish festive ensemble with traditional details and modern elegance.",
+            img: "photo-1610030469983-98e550d6193c",
+          },
+        ],
 
-                <h3>${outfit.name}</h3>
+        hollywood: [
+          {
+            name: "Hollywood Chic",
+            desc: "A sleek, sophisticated outfit with classic lines and polished accessories.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+          {
+            name: "Modern Red-Carpet Inspired",
+            desc: "A refined statement look with elegant structure and a glamorous finish.",
+            img: "photo-1539109136881-3be0616acf4b",
+          },
+        ],
 
-                <p>${outfit.desc}</p>
+        street: [
+          {
+            name: "Celebrity Streetwear",
+            desc: "Relaxed denim, layered basics, statement sneakers, and effortless accessories.",
+            img: "photo-1483985988355-763728e1935b",
+          },
+          {
+            name: "Off-Duty Fashion Look",
+            desc: "A trendy everyday outfit with comfortable pieces and a stylish combination.",
+            img: "photo-1490481651871-ab68de25d43d",
+          },
+        ],
 
-                <button class="favorite-btn"
-                onclick="addFavorite('${occasion}-${style}-${index}')">
-                ❤️ Save Favorite
-                </button>
+        classic: [
+          {
+            name: "Classic Star Style",
+            desc: "Timeless tailoring, elegant colors, and sophisticated accessories.",
+            img: "photo-1496747611176-843222e1e57c",
+          },
+          {
+            name: "Red-Carpet Elegance",
+            desc: "A polished occasion outfit with graceful lines and statement details.",
+            img: "photo-1539109136881-3be0616acf4b",
+          },
+        ],
+      };
 
-            </div>
+      // TRENDING FASHION DATA
+      const trendingData = [
+        {
+          name: "Modern Monochrome",
+          desc: "Try a single color palette with varied textures for a coordinated, sleek look.",
+          img: "photo-1490481651871-ab68de25d43d",
+        },
 
-        </div>
-        `;
-        });
-      }
+        {
+          name: "Relaxed Denim Styling",
+          desc: "Classic denim paired with a fresh top and comfortable accessories.",
+          img: "photo-1483985988355-763728e1935b",
+        },
 
-      function getOutfitById(id) {
-        const [occasion, style, index] = id.split("-");
-        return outfitData[occasion][style][index];
-      }
+        {
+          name: "Contemporary Fusion",
+          desc: "Mix traditional-inspired details with modern silhouettes for a versatile look.",
+          img: "photo-1610030469983-98e550d6193c",
+        },
 
-      function addFavorite(id) {
-        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        {
+          name: "Statement Party Look",
+          desc: "Build a party outfit around one standout piece and keep the rest balanced.",
+          img: "photo-1539109136881-3be0616acf4b",
+        },
+      ];
 
-        if (!favorites.includes(id)) {
-          favorites.push(id);
-          localStorage.setItem("favorites", JSON.stringify(favorites));
-          alert("Outfit added to Favorites ❤️");
-        } else {
-          alert("Already in Favorites!");
-        }
-      }
-
-      function showFavorites() {
-        const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-
-        const results = document.getElementById("favoriteResults");
-
-        results.innerHTML = "";
-
-        if (favorites.length === 0) {
-          results.innerHTML =
-            "<p>No favorites saved yet. Explore outfits and save your favorites!</p>";
-          return;
-        }
-
-        favorites.forEach((id) => {
-          const outfit = getOutfitById(id);
-
-          results.innerHTML += `
-        <div class="outfit-card">
-
-            <img src="https://images.unsplash.com/${outfit.img}?auto=format&fit=crop&w=800&q=80">
-
-            <div class="outfit-info">
-
-                <h3>${outfit.name}</h3>
-
-                <p>${outfit.desc}</p>
-
-                <button class="favorite-btn"
-                onclick="removeFavorite('${id}')">
-                ❌ Remove
-                </button>
-
-            </div>
-
-        </div>
-        `;
-        });
-      }
-
-      function removeFavorite(id) {
-        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-
-        favorites = favorites.filter((item) => item !== id);
-
-        localStorage.setItem("favorites", JSON.stringify(favorites));
-
-        showFavorites();
-      }
-
-      function scrollToOutfits() {
-        document.getElementById("recommendations").scrollIntoView({
+      // SCROLL FUNCTION
+      function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({
           behavior: "smooth",
         });
       }
 
-      function showStyle() {
-        alert("Personality & Celebrity Style Module - Coming Soon!");
+      // CREATE OUTFIT CARD
+      function outfitCard(outfit, key, label = "Fashion idea") {
+        return `
+        <article class="outfit-card">
+
+          <img
+            src="${image(outfit.img)}"
+            alt="${outfit.name}"
+            loading="lazy">
+
+          <div class="outfit-info">
+
+            <span class="tag">${label}</span>
+
+            <h3>${outfit.name}</h3>
+
+            <p>${outfit.desc}</p>
+
+            <button
+              class="favorite-btn"
+              onclick="addFavorite('${key}')">
+              ❤️ Save Favorite
+            </button>
+
+          </div>
+
+        </article>
+      `;
       }
 
+      // DISPLAY OUTFITS
+      function renderOutfits(target, items, label, prefix) {
+        const el = document.getElementById(target);
+
+        el.innerHTML = items.length
+          ? items
+              .map((item, i) => outfitCard(item, `${prefix}-${i}`, label))
+              .join("")
+          : '<p class="empty">No outfit ideas found. Try another selection.</p>';
+      }
+
+      // OCCASION BASED RECOMMENDATION
+      function recommendOccasion() {
+        const occasion = document.getElementById("occasion").value;
+
+        const style = document.getElementById("occasionStyle").value;
+
+        let items = catalog[occasion].filter((item) =>
+          item.styles.includes(style),
+        );
+
+        if (!items.length) {
+          items = catalog[occasion];
+        }
+
+        renderOutfits(
+          "occasionResults",
+          items,
+          `${occasion} • ${style}`,
+          `occasion-${occasion}-${style}`,
+        );
+      }
+
+      // PERSONALITY BASED RECOMMENDATION
+      function recommendPersonality() {
+        const type = document.getElementById("personalityType").value;
+
+        const occasion = document.getElementById("personalityOccasion").value;
+
+        const items = personalityData[type].map((item) => ({
+          ...item,
+          desc: `${item.desc} Suggested for ${occasion}.`,
+        }));
+
+        renderOutfits(
+          "personalityResults",
+          items,
+          `${type} personality • ${occasion}`,
+          `personality-${type}-${occasion}`,
+        );
+      }
+
+      // CELEBRITY BASED RECOMMENDATION
+      function recommendCelebrity() {
+        const celebrity = document.getElementById("celebrityName").value;
+
+        const occasion = document.getElementById("celebrityOccasion").value;
+
+        const items = celebrityData[celebrity].map((item) => ({
+          ...item,
+          desc: `${item.desc} Inspiration for a ${occasion} look.`,
+        }));
+
+        renderOutfits(
+          "celebrityResults",
+          items,
+          `${celebrity} inspired • ${occasion}`,
+          `celebrity-${celebrity}-${occasion}`,
+        );
+      }
+
+      // TRENDING FASHION
       function showTrending() {
-        alert("Trending Fashion Module - Coming Soon!");
+        renderOutfits(
+          "trendingResults",
+          trendingData,
+          "Trend-inspired look",
+          "trend",
+        );
+
+        scrollToSection("trending");
       }
 
-      recommendOutfits();
+      // GET FAVORITES FROM LOCAL STORAGE
+      function getFavorites() {
+        try {
+          return JSON.parse(localStorage.getItem("fashionAI_favorites")) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      // ADD FAVORITE
+      function addFavorite(key) {
+        const favorites = getFavorites();
+
+        if (!favorites.includes(key)) {
+          favorites.push(key);
+
+          localStorage.setItem(
+            "fashionAI_favorites",
+            JSON.stringify(favorites),
+          );
+
+          alert("Outfit saved to Favorites ❤️");
+
+          showFavorites();
+        } else {
+          alert("This outfit is already in Favorites!");
+        }
+      }
+
+      // GET OUTFIT USING ITS KEY
+      function getItemFromKey(key) {
+        const parts = key.split("-");
+
+        const type = parts[0];
+
+        if (type === "trend") {
+          return trendingData[Number(parts[1])];
+        }
+
+        if (type === "occasion") {
+          const occasion = parts[1];
+
+          const style = parts[2];
+
+          const index = Number(parts[3]);
+
+          let list = catalog[occasion].filter((item) =>
+            item.styles.includes(style),
+          );
+
+          if (!list.length) {
+            list = catalog[occasion];
+          }
+
+          return list[index];
+        }
+
+        if (type === "personality") {
+          return personalityData[parts[1]]?.[Number(parts[3])];
+        }
+
+        if (type === "celebrity") {
+          return celebrityData[parts[1]]?.[Number(parts[3])];
+        }
+
+        return null;
+      }
+
+      // DISPLAY FAVORITES
+      function showFavorites() {
+        const favorites = getFavorites();
+
+        const el = document.getElementById("favoriteResults");
+
+        if (!favorites.length) {
+          el.innerHTML = `
+          <p class="empty">
+            No favorites saved yet.
+            Explore the modules and save outfits you love!
+          </p>
+        `;
+
+          return;
+        }
+
+        el.innerHTML = favorites
+          .map((key) => {
+            const item = getItemFromKey(key);
+
+            if (!item) return "";
+
+            return `
+          <article class="outfit-card">
+
+            <img
+              src="${image(item.img)}"
+              alt="${item.name}"
+              loading="lazy">
+
+            <div class="outfit-info">
+
+              <span class="tag">Saved favorite</span>
+
+              <h3>${item.name}</h3>
+
+              <p>${item.desc}</p>
+
+              <button
+                class="favorite-btn"
+                onclick="removeFavorite('${key}')">
+                ❌ Remove Favorite
+              </button>
+
+            </div>
+
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      // REMOVE FAVORITE
+      function removeFavorite(key) {
+        localStorage.setItem(
+          "fashionAI_favorites",
+          JSON.stringify(getFavorites().filter((item) => item !== key)),
+        );
+
+        showFavorites();
+      }
+
+      // INITIALIZE PAGE
+      recommendOccasion();
+
+      recommendPersonality();
+
+      recommendCelebrity();
+
+      showTrending();
+
+      showFavorites();
     </script>
   </body>
 </html>
