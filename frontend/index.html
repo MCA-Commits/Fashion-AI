@@ -479,6 +479,8 @@
         </button>
       </div>
 
+      <p id="aiStatus" class="empty" style="margin-top: 12px; display: none;"></p>
+
       <div class="outfits" id="occasionResults"></div>
     </section>
 
@@ -901,17 +903,36 @@
       }
 
       // OCCASION BASED RECOMMENDATION
-      function recommendOccasion() {
+      async function recommendOccasion() {
         const occasion = document.getElementById("occasion").value;
-
         const style = document.getElementById("occasionStyle").value;
+        const status = document.getElementById("aiStatus");
+
+        status.style.display = "block";
+        status.textContent = "Running Fashion-AI model...";
+
+        let aiRecommendation = null;
+        try {
+          const response = await fetch("/api/ai/recommend", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ occasion, style }),
+          });
+          const data = await response.json();
+          if (response.ok) aiRecommendation = data.recommendation;
+        } catch (error) {
+          console.warn("AI backend unavailable; using local catalog", error);
+        }
 
         let items = catalog[occasion].filter((item) =>
           item.styles.includes(style),
         );
+        if (!items.length) items = catalog[occasion];
 
-        if (!items.length) {
-          items = catalog[occasion];
+        if (aiRecommendation) {
+          status.textContent = `AI result: ${aiRecommendation.name} • ${aiRecommendation.matched_2026_trends.join(" • ")}`;
+        } else {
+          status.textContent = "AI service unavailable — showing local catalog recommendations.";
         }
 
         renderOutfits(
