@@ -1,2 +1,8 @@
 *.pkl
 .vercel
+.env
+backend/.env
+.flask_session_secret
+backend/.flask_session_secret
+__pycache__/
+*.py[cod]

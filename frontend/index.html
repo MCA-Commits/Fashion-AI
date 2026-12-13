@@ -432,9 +432,8 @@
         <input
           type="password"
           id="loginPassword"
-          placeholder="Enter your password (minimum 6 characters)"
+          placeholder="Enter your password"
           autocomplete="current-password"
-          minlength="6"
           required
         />
 
@@ -717,31 +716,75 @@
 
     <!-- JAVASCRIPT -->
     <script>
-      // LOGIN FUNCTION
+      const API_BASE_URL = "http://127.0.0.1:5000";
       const loginForm = document.getElementById("loginForm");
 
-      loginForm.addEventListener("submit", function (event) {
+      loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value;
         const message = document.getElementById("loginMessage");
+        const submitButton = loginForm.querySelector('button[type="submit"]');
 
-        if (!email || password.length < 6) {
+        message.textContent = "";
+        submitButton.disabled = true;
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await response.json();
+
+          if (!response.ok) {
+            message.textContent = data.error || "Unable to log in.";
+            return;
+          }
+
+          document.body.classList.add("logged-in");
+          loginForm.reset();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        } catch (error) {
           message.textContent =
-            "Enter a valid email and a password with at least 6 characters.";
+            "Could not connect to the backend. Please try again.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      async function restoreLoginSession() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/session`, {
+            credentials: "include",
+          });
+          if (response.ok) {
+            document.body.classList.add("logged-in");
+          }
+        } catch (error) {
+          document.getElementById("loginMessage").textContent =
+            "Could not connect to the backend. Please try again.";
+        }
+      }
+
+      restoreLoginSession();
+
+      async function logout() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          if (!response.ok) {
+            throw new Error("Logout request failed");
+          }
+        } catch (error) {
+          window.alert("Could not log out from the backend. Please try again.");
           return;
         }
 
-        document.body.classList.add("logged-in");
-        message.textContent = "";
-        loginForm.reset();
-
-        window.scrollTo({ top: 0, behavior: "instant" });
-      });
-
-      // LOGOUT FUNCTION
-      function logout() {
         document.body.classList.remove("logged-in");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -1079,7 +1122,7 @@
         let aiRecommendation = null;
 
         try {
-          const response = await fetch("/api/ai/recommend", {
+          const response = await fetch(`${API_BASE_URL}/api/ai/recommend`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
