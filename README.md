@@ -159,7 +159,7 @@ DB_NAME
 
 ## Team Modules
 
-- Team members: 67, 72, 93, 104
+- Team members: 10, 67, 93, 104
 - Home page and navigation
 - Personality and celebrity style module
 - Occasion-based outfit recommendation module
