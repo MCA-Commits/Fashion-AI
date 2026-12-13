@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The backend module provides Flask REST APIs for Fashion-AI health checks, MongoDB trend operations, and AI recommendations.
+The backend module provides Flask REST APIs for Fashion-AI authentication, MongoDB trend operations, and AI recommendations.
 
 ## Use Cases
 
@@ -11,14 +11,33 @@ The backend module provides Flask REST APIs for Fashion-AI health checks, MongoD
 - Update an existing trend
 - Recommend an outfit using the AI model
 - Predict a text category
+- Log in users stored in MongoDB
 
 ## Main Components
 
 - `app.py`: Flask application and API routes
 - `.env`: MongoDB environment variables
+- `users.json`: user profile seed data (never passwords)
+- `seed_users.py`: creates MongoDB users with generated, hashed initial passwords
 - `requirements.txt`: Python dependencies
 
 ## API Documentation
+
+### Authentication
+
+```http
+POST /api/auth/login
+GET  /api/auth/session
+POST /api/auth/logout
+```
+
+Login input:
+
+```json
+{"email":"demo1@example.test","password":"the-generated-initial-password"}
+```
+
+The backend stores only password hashes. Successful login uses an HTTP-only session cookie.
 
 ### Health Check
 
@@ -82,18 +101,47 @@ PUT /api/trends/<trend_id>
 
 ## Run Locally
 
+Set `MONGO_URI` to your MongoDB Atlas connection string in `backend/.env`.
+The backend creates and persists a random session secret in the ignored
+`backend/.flask_session_secret` file on first run. You can instead provide a
+persistent `FLASK_SECRET_KEY` environment variable. Generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Keep `.env` private; never commit it or share the Atlas URI. If your frontend
+uses a different local origin, add it to the comma-separated
+`FRONTEND_ORIGINS` setting. See `.env.example` for the expected variables.
+
 ```bash
 pip install -r backend/requirements.txt
 python backend/app.py
 ```
 
 The backend runs on `http://127.0.0.1:5000`.
+Serve `frontend/` from `http://127.0.0.1:5500` (for example,
+`python -m http.server 5500 --directory frontend` from the project root).
+
+### Create the five seed accounts
+
+Review `users.json`, then run:
+
+```bash
+python backend/seed_users.py
+```
+
+The script skips existing email addresses and prints a generated initial
+password only when it creates a new account. Save each password securely; it
+cannot be recovered from MongoDB. The JSON file contains profile data only.
 
 ## Environment Variables
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 DB_NAME=fashion_ai
+FLASK_SECRET_KEY=your_long_random_secret
+FRONTEND_ORIGINS=http://localhost:5500,http://127.0.0.1:5500
 ```
 
 ## Test Cases

@@ -1,21 +1,59 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 from pymongo import MongoClient
 from bson import ObjectId
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+import re
+import secrets
 import sys
+from werkzeug.security import check_password_hash
 
 # Load environment variables
-load_dotenv()
+load_dotenv(Path(__file__).with_name(".env"))
 
 MONGO_URI = os.getenv("MONGO_URI")
 DB_NAME = os.getenv("DB_NAME", "fashion_ai")
+FRONTEND_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "http://localhost:5500,http://127.0.0.1:5500",
+    ).split(",")
+    if origin.strip()
+]
+
+
+def get_session_secret():
+    configured_secret = os.getenv("FLASK_SECRET_KEY")
+    if configured_secret:
+        return configured_secret
+
+    secret_path = Path(__file__).with_name(".flask_session_secret")
+    try:
+        secret = secret_path.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        secret = secrets.token_urlsafe(48)
+        try:
+            with secret_path.open("x", encoding="utf-8") as secret_file:
+                secret_file.write(secret + "\n")
+        except FileExistsError:
+            secret = secret_path.read_text(encoding="utf-8").strip()
+
+    if not secret:
+        raise RuntimeError("The Flask session secret file is empty.")
+    return secret
+
 
 # Initialize Flask
 app = Flask(__name__)
-CORS(app)
+app.config.update(
+    SECRET_KEY=get_session_secret(),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+)
+CORS(app, supports_credentials=True, origins=FRONTEND_ORIGINS)
 
 # Connect MongoDB
 client = MongoClient(
@@ -25,12 +63,10 @@ client = MongoClient(
 
 db = client[DB_NAME]
 trends_collection = db["trends"]
+users_collection = db["users"]
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
-
-from ai_module.model import predict, predict_outfit
-
 
 # HOME API
 @app.route("/", methods=["GET"])
@@ -38,6 +74,73 @@ def home():
     return jsonify({
         "message": "Fashion AI Backend is Running!"
     })
+
+
+def public_user(user):
+    return {
+        "name": user.get("name", ""),
+        "email": user["email"],
+    }
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def login():
+    if not app.config["SECRET_KEY"]:
+        return jsonify({"error": "Backend session secret is not configured"}), 503
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Email and password are required"}), 400
+
+    email = str(data.get("email", "")).strip().lower()
+    password = data.get("password")
+    if (
+        not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
+        or not isinstance(password, str)
+        or not password
+    ):
+        return jsonify({"error": "Email and password are required"}), 400
+
+    user = users_collection.find_one({"email": email})
+    password_hash = user.get("password_hash") if user else None
+    if (
+        not isinstance(password_hash, str)
+        or not check_password_hash(password_hash, password)
+    ):
+        return jsonify({"error": "Invalid email or password"}), 401
+
+    session.clear()
+    session["user_email"] = user["email"]
+    return jsonify({"success": True, "user": public_user(user)}), 200
+
+
+@app.route("/api/auth/session", methods=["GET"])
+def auth_session():
+    if not app.config["SECRET_KEY"]:
+        return jsonify({"error": "Backend session secret is not configured"}), 503
+
+    email = session.get("user_email")
+    if not email:
+        return jsonify({"error": "Not logged in"}), 401
+
+    user = users_collection.find_one(
+        {"email": email},
+        {"_id": 0, "name": 1, "email": 1},
+    )
+    if not user:
+        session.clear()
+        return jsonify({"error": "Not logged in"}), 401
+
+    return jsonify({"success": True, "user": public_user(user)}), 200
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def logout():
+    if not app.config["SECRET_KEY"]:
+        return jsonify({"error": "Backend session secret is not configured"}), 503
+
+    session.clear()
+    return jsonify({"success": True}), 200
 
 
 # GET API - Retrieve all fashion trends
@@ -145,7 +248,11 @@ def ai_recommend():
         return jsonify({"error": "Occasion and style are required"}), 400
 
     try:
+        from ai_module.model import predict_outfit
+
         return jsonify({"success": True, "recommendation": predict_outfit(occasion, style)}), 200
+    except (ImportError, SystemExit) as exc:
+        return jsonify({"error": f"AI model dependencies are unavailable: {exc}"}), 503
     except (ValueError, FileNotFoundError) as exc:
         return jsonify({"error": str(exc)}), 400
 
@@ -159,7 +266,11 @@ def ai_predict():
         return jsonify({"error": "Text is required"}), 400
 
     try:
+        from ai_module.model import predict
+
         return jsonify({"success": True, "prediction": predict(text)}), 200
+    except (ImportError, SystemExit) as exc:
+        return jsonify({"error": f"AI model dependencies are unavailable: {exc}"}), 503
     except (ValueError, FileNotFoundError) as exc:
         return jsonify({"error": str(exc)}), 400
 

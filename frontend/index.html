@@ -22,6 +22,7 @@
         color: #25202a;
       }
 
+      /* HEADER */
       header {
         display: flex;
         justify-content: space-between;
@@ -58,6 +59,7 @@
         color: #e63885;
       }
 
+      /* HERO */
       .hero {
         display: flex;
         align-items: center;
@@ -98,6 +100,7 @@
         box-shadow: 0 15px 40px #d58ab344;
       }
 
+      /* BUTTONS */
       .btn {
         padding: 13px 25px;
         border: none;
@@ -134,6 +137,7 @@
         line-height: 1.5;
       }
 
+      /* MODULE CARDS */
       .modules,
       .outfits {
         display: grid;
@@ -197,6 +201,7 @@
         background: #fff0f6;
       }
 
+      /* CONTROLS */
       .controls {
         text-align: center;
         margin: 0 auto 30px;
@@ -215,6 +220,7 @@
         max-width: 100%;
       }
 
+      /* OUTFIT CARDS */
       .outfit-card {
         background: white;
         border-radius: 20px;
@@ -285,6 +291,104 @@
         color: white;
       }
 
+      /* LOGIN PAGE */
+      .login-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(120deg, #ffe1ef, #f5e8ff);
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 32px;
+        background: #fff;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 15px 45px #d58ab344;
+      }
+
+      .login-logo {
+        color: #e63885;
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+
+      .login-card h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+
+      .login-card p {
+        color: #777;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      .login-card input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 12px 0;
+        padding: 14px;
+        border: 1px solid #e7b5ce;
+        border-radius: 12px;
+        font-size: 15px;
+        outline: none;
+      }
+
+      .login-card input:focus {
+        border-color: #e63885;
+        box-shadow: 0 0 0 3px #e6388518;
+      }
+
+      .login-card .btn {
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      #loginMessage {
+        min-height: 20px;
+        margin-top: 14px;
+        color: #c62828;
+        font-size: 14px;
+      }
+
+      #appContent {
+        display: none;
+      }
+
+      body.logged-in #appContent {
+        display: block;
+      }
+
+      body.logged-in #loginScreen {
+        display: none;
+      }
+
+      .logout-btn {
+        border: none;
+        background: #ffe3ef;
+        color: #d52c78;
+        padding: 9px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .logout-btn:hover {
+        background: #e63885;
+        color: white;
+      }
+
+      /* RESPONSIVE */
       @media (max-width: 800px) {
         header {
           flex-direction: column;
@@ -310,280 +414,386 @@
   </head>
 
   <body>
-    <!-- HEADER -->
-    <header>
-      <div class="logo">Fashion AI ✨</div>
+    <!-- LOGIN PAGE -->
+    <div class="login-screen" id="loginScreen">
+      <form class="login-card" id="loginForm">
+        <div class="login-logo">Fashion AI ✨</div>
+        <h1>Welcome Back!</h1>
+        <p>Login to discover your perfect style.</p>
 
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#modules">Explore</a>
-        <a href="#recommendations">Occasion</a>
-        <a href="#personality">Personality</a>
-        <a href="#celebrity">Celebrity</a>
-        <a href="#trending">Trending</a>
-        <a href="#favorites">Favorites ❤️</a>
-      </nav>
-    </header>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter your email address"
+          autocomplete="email"
+          required
+        />
 
-    <!-- HOME SECTION -->
-    <div class="hero" id="home">
-      <div class="hero-content">
-        <h1>Discover Your <span>Perfect Style</span></h1>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
 
-        <p>
-          Your personal fashion assistant. Find outfits for every occasion,
-          express your personality, explore celebrity-inspired looks, and save
-          styles you love.
-        </p>
-
-        <button class="btn" onclick="scrollToSection('modules')">
-          Explore Fashion Modules →
-        </button>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
-        alt="Fashion collection"
-      />
+        <button class="btn" type="submit">Login</button>
+        <div id="loginMessage" role="alert"></div>
+      </form>
     </div>
 
-    <!-- EXPLORE MODULES -->
-    <section id="modules">
-      <div class="section-title">
-        <h2>Explore Your Fashion World 💖</h2>
-        <p>Choose a module and discover a look that suits you</p>
+    <!-- MAIN APPLICATION -->
+    <div id="appContent">
+      <!-- HEADER -->
+      <header>
+        <div class="logo">Fashion AI ✨</div>
+
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#modules">Explore</a>
+          <a href="#recommendations">Occasion</a>
+          <a href="#personality">Personality</a>
+          <a href="#celebrity">Celebrity</a>
+          <a href="#trending">Trending</a>
+          <a href="#favorites">Favorites ❤️</a>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </nav>
+      </header>
+
+      <!-- HOME -->
+      <div class="hero" id="home">
+        <div class="hero-content">
+          <h1>Discover Your <span>Perfect Style</span></h1>
+
+          <p>
+            Your personal fashion assistant. Find outfits for every occasion,
+            express your personality, explore celebrity-inspired looks, and save
+            styles you love.
+          </p>
+
+          <button class="btn" onclick="scrollToSection('modules')">
+            Explore Fashion Modules →
+          </button>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+          alt="Fashion collection"
+        />
       </div>
 
-      <div class="modules">
-        <div class="card">
-          <img
-            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
-            alt="Personal fashion"
-          />
-
-          <div class="card-content">
-            <h3>Personality Style</h3>
-            <p>
-              Get outfit ideas based on your personality and preferred fashion
-              vibe.
-            </p>
-            <button onclick="scrollToSection('personality')">
-              Find My Style →
-            </button>
-          </div>
+      <!-- EXPLORE MODULES -->
+      <section id="modules">
+        <div class="section-title">
+          <h2>Explore Your Fashion World 💖</h2>
+          <p>Choose a module and discover a look that suits you</p>
         </div>
 
-        <div class="card">
-          <img
-            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
-            alt="Celebrity inspired fashion"
-          />
+        <div class="modules">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+              alt="Personal fashion"
+            />
+            <div class="card-content">
+              <h3>Personality Style</h3>
+              <p>
+                Get outfit ideas based on your personality and preferred fashion
+                vibe.
+              </p>
+              <button onclick="scrollToSection('personality')">
+                Find My Style →
+              </button>
+            </div>
+          </div>
 
-          <div class="card-content">
-            <h3>Celebrity Style</h3>
-            <p>
-              Explore outfit inspiration based on the style of your favorite
-              celebrity.
-            </p>
-            <button onclick="scrollToSection('celebrity')">
-              Explore Celebrity Looks →
-            </button>
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+              alt="Celebrity fashion"
+            />
+            <div class="card-content">
+              <h3>Celebrity Style</h3>
+              <p>
+                Explore outfit inspiration based on the style of your favorite
+                celebrity.
+              </p>
+              <button onclick="scrollToSection('celebrity')">
+                Explore Celebrity Looks →
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+              alt="Occasion outfit"
+            />
+            <div class="card-content">
+              <h3>Occasion Finder</h3>
+              <p>
+                Find suitable outfits for college, parties, weddings,
+                interviews, and festivals.
+              </p>
+              <button onclick="scrollToSection('recommendations')">
+                Find an Outfit →
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80"
+              alt="Fashion trends"
+            />
+            <div class="card-content">
+              <h3>Trending Fashion</h3>
+              <p>
+                Browse trend-inspired looks, outfit collections, and fresh
+                styling ideas.
+              </p>
+              <button onclick="showTrending()">Explore Trends →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80"
+              alt="Saved outfits"
+            />
+            <div class="card-content">
+              <h3>My Favorites ❤️</h3>
+              <p>
+                Save, view, and manage your favorite outfit recommendations.
+              </p>
+              <button
+                onclick="
+                  scrollToSection('favorites');
+                  showFavorites();
+                "
+              >
+                View Favorites →
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <img
-            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
-            alt="Occasion outfit"
-          />
-
-          <div class="card-content">
-            <h3>Occasion Finder</h3>
-            <p>
-              Find suitable outfits for college, parties, weddings, interviews,
-              and festivals.
-            </p>
-            <button onclick="scrollToSection('recommendations')">
-              Find an Outfit →
-            </button>
-          </div>
+      <!-- OCCASION RECOMMENDATIONS -->
+      <section id="recommendations">
+        <div class="section-title">
+          <h2>Occasion-Based Outfit Finder 👗</h2>
+          <p>
+            Select your occasion and fashion preference to get matching outfit
+            ideas
+          </p>
         </div>
 
-        <div class="card">
-          <img
-            src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80"
-            alt="Fashion trends"
-          />
+        <div class="controls">
+          <select id="occasion">
+            <option value="college">College</option>
+            <option value="party">Party</option>
+            <option value="wedding">Wedding</option>
+            <option value="interview">Interview</option>
+            <option value="festival">Festival</option>
+          </select>
 
-          <div class="card-content">
-            <h3>Trending Fashion</h3>
-            <p>
-              Browse trend-inspired looks, outfit collections, and fresh styling
-              ideas.
-            </p>
-            <button onclick="showTrending()">Explore Trends →</button>
-          </div>
+          <select id="occasionStyle">
+            <option value="casual">Casual</option>
+            <option value="western">Western</option>
+            <option value="traditional">Traditional</option>
+            <option value="formal">Formal</option>
+            <option value="trendy">Trendy</option>
+          </select>
+
+          <button class="btn" onclick="recommendOccasion()">
+            Get Recommendations ✨
+          </button>
         </div>
 
-        <div class="card">
-          <img
-            src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80"
-            alt="Saved outfits"
-          />
+        <p
+          id="aiStatus"
+          class="empty"
+          style="margin-top: 12px; display: none"
+        ></p>
 
-          <div class="card-content">
-            <h3>My Favorites ❤️</h3>
-            <p>Save, view, and manage your favorite outfit recommendations.</p>
-            <button
-              onclick="
-                scrollToSection('favorites');
-                showFavorites();
-              "
-            >
-              View Favorites →
-            </button>
-          </div>
+        <div class="outfits" id="occasionResults"></div>
+      </section>
+
+      <!-- PERSONALITY STYLE -->
+      <section id="personality">
+        <div class="section-title">
+          <h2>Personality-Based Style 🌷</h2>
+          <p>Choose the vibe that feels most like you</p>
         </div>
-      </div>
-    </section>
 
-    <!-- OCCASION BASED RECOMMENDATIONS -->
-    <section id="recommendations">
-      <div class="section-title">
-        <h2>Occasion-Based Outfit Finder 👗</h2>
-        <p>
-          Select your occasion and fashion preference to get matching outfit
-          ideas
+        <div class="controls">
+          <select id="personalityType">
+            <option value="minimal">Minimal & Calm</option>
+            <option value="bold">Bold & Confident</option>
+            <option value="creative">Creative & Artistic</option>
+            <option value="romantic">Soft & Elegant</option>
+            <option value="sporty">Active & Sporty</option>
+          </select>
+
+          <select id="personalityOccasion">
+            <option value="everyday">Everyday</option>
+            <option value="college">College</option>
+            <option value="party">Party</option>
+            <option value="formal">Formal</option>
+          </select>
+
+          <button class="btn" onclick="recommendPersonality()">
+            Discover My Personality Style ✨
+          </button>
+        </div>
+
+        <div class="outfits" id="personalityResults"></div>
+      </section>
+
+      <!-- CELEBRITY STYLE -->
+      <section id="celebrity">
+        <div class="section-title">
+          <h2>Celebrity-Inspired Style ⭐</h2>
+          <p>
+            Select a celebrity style inspiration and explore outfit ideas
+            inspired by their fashion vibe
+          </p>
+        </div>
+
+        <div class="controls">
+          <select id="celebrityName">
+            <option value="korean">Korean Pop / K-Drama Inspired</option>
+            <option value="bollywood">Bollywood Glam Inspired</option>
+            <option value="hollywood">Hollywood Chic Inspired</option>
+            <option value="street">Celebrity Street Style</option>
+            <option value="classic">Classic Red-Carpet Inspired</option>
+          </select>
+
+          <select id="celebrityOccasion">
+            <option value="casual">Casual</option>
+            <option value="college">College</option>
+            <option value="party">Party</option>
+            <option value="festive">Festive</option>
+          </select>
+
+          <button class="btn" onclick="recommendCelebrity()">
+            Get Celebrity-Inspired Looks ✨
+          </button>
+        </div>
+
+        <div class="outfits" id="celebrityResults"></div>
+      </section>
+
+      <!-- TRENDING -->
+      <section id="trending">
+        <div class="section-title">
+          <h2>Trending Fashion Collection 🔥</h2>
+          <p>Trend-inspired looks and popular styling ideas to explore</p>
+        </div>
+
+        <div class="outfits" id="trendingResults"></div>
+      </section>
+
+      <!-- FAVORITES -->
+      <section id="favorites">
+        <div class="section-title">
+          <h2>My Favorite Outfits ❤️</h2>
+          <p>Your saved fashion collection — add or remove looks anytime</p>
+        </div>
+
+        <div class="outfits" id="favoriteResults"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <h3>Fashion AI ✨</h3>
+        <p style="margin-top: 10px">
+          Your Style. Your Personality. Your Fashion.
         </p>
-      </div>
-
-      <div class="controls">
-        <select id="occasion">
-          <option value="college">College</option>
-          <option value="party">Party</option>
-          <option value="wedding">Wedding</option>
-          <option value="interview">Interview</option>
-          <option value="festival">Festival</option>
-        </select>
-
-        <select id="occasionStyle">
-          <option value="casual">Casual</option>
-          <option value="western">Western</option>
-          <option value="traditional">Traditional</option>
-          <option value="formal">Formal</option>
-          <option value="trendy">Trendy</option>
-        </select>
-
-        <button class="btn" onclick="recommendOccasion()">
-          Get Recommendations ✨
-        </button>
-      </div>
-
-      <p id="aiStatus" class="empty" style="margin-top: 12px; display: none;"></p>
-
-      <div class="outfits" id="occasionResults"></div>
-    </section>
-
-    <!-- PERSONALITY BASED STYLE -->
-    <section id="personality">
-      <div class="section-title">
-        <h2>Personality-Based Style 🌷</h2>
-        <p>Choose the vibe that feels most like you</p>
-      </div>
-
-      <div class="controls">
-        <select id="personalityType">
-          <option value="minimal">Minimal & Calm</option>
-          <option value="bold">Bold & Confident</option>
-          <option value="creative">Creative & Artistic</option>
-          <option value="romantic">Soft & Elegant</option>
-          <option value="sporty">Active & Sporty</option>
-        </select>
-
-        <select id="personalityOccasion">
-          <option value="everyday">Everyday</option>
-          <option value="college">College</option>
-          <option value="party">Party</option>
-          <option value="formal">Formal</option>
-        </select>
-
-        <button class="btn" onclick="recommendPersonality()">
-          Discover My Personality Style ✨
-        </button>
-      </div>
-
-      <div class="outfits" id="personalityResults"></div>
-    </section>
-
-    <!-- CELEBRITY INSPIRED STYLE -->
-    <section id="celebrity">
-      <div class="section-title">
-        <h2>Celebrity-Inspired Style ⭐</h2>
-        <p>
-          Select a celebrity style inspiration and explore outfit ideas inspired
-          by their fashion vibe
-        </p>
-      </div>
-
-      <div class="controls">
-        <select id="celebrityName">
-          <option value="korean">Korean Pop / K-Drama Inspired</option>
-          <option value="bollywood">Bollywood Glam Inspired</option>
-          <option value="hollywood">Hollywood Chic Inspired</option>
-          <option value="street">Celebrity Street Style</option>
-          <option value="classic">Classic Red-Carpet Inspired</option>
-        </select>
-
-        <select id="celebrityOccasion">
-          <option value="casual">Casual</option>
-          <option value="college">College</option>
-          <option value="party">Party</option>
-          <option value="festive">Festive</option>
-        </select>
-
-        <button class="btn" onclick="recommendCelebrity()">
-          Get Celebrity-Inspired Looks ✨
-        </button>
-      </div>
-
-      <div class="outfits" id="celebrityResults"></div>
-    </section>
-
-    <!-- TRENDING FASHION -->
-    <section id="trending">
-      <div class="section-title">
-        <h2>Trending Fashion Collection 🔥</h2>
-        <p>Trend-inspired looks and popular styling ideas to explore</p>
-      </div>
-
-      <div class="outfits" id="trendingResults"></div>
-    </section>
-
-    <!-- FAVORITES -->
-    <section id="favorites">
-      <div class="section-title">
-        <h2>My Favorite Outfits ❤️</h2>
-        <p>Your saved fashion collection — add or remove looks anytime</p>
-      </div>
-
-      <div class="outfits" id="favoriteResults"></div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <h3>Fashion AI ✨</h3>
-      <p style="margin-top: 10px">
-        Your Style. Your Personality. Your Fashion.
-      </p>
-    </footer>
+      </footer>
+    </div>
 
     <!-- JAVASCRIPT -->
     <script>
+      const API_BASE_URL = "http://127.0.0.1:5000";
+      const loginForm = document.getElementById("loginForm");
+
+      loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const message = document.getElementById("loginMessage");
+        const submitButton = loginForm.querySelector('button[type="submit"]');
+
+        message.textContent = "";
+        submitButton.disabled = true;
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await response.json();
+
+          if (!response.ok) {
+            message.textContent = data.error || "Unable to log in.";
+            return;
+          }
+
+          document.body.classList.add("logged-in");
+          loginForm.reset();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        } catch (error) {
+          message.textContent =
+            "Could not connect to the backend. Please try again.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      async function restoreLoginSession() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/session`, {
+            credentials: "include",
+          });
+          if (response.ok) {
+            document.body.classList.add("logged-in");
+          }
+        } catch (error) {
+          document.getElementById("loginMessage").textContent =
+            "Could not connect to the backend. Please try again.";
+        }
+      }
+
+      restoreLoginSession();
+
+      async function logout() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          if (!response.ok) {
+            throw new Error("Logout request failed");
+          }
+        } catch (error) {
+          window.alert("Could not log out from the backend. Please try again.");
+          return;
+        }
+
+        document.body.classList.remove("logged-in");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       // IMAGE FUNCTION
       const image = (id) =>
         `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
 
-      // OCCASION BASED OUTFIT DATA
+      // OCCASION DATA
       const catalog = {
         college: [
           {
@@ -691,7 +901,7 @@
         ],
       };
 
-      // PERSONALITY BASED OUTFIT DATA
+      // PERSONALITY DATA
       const personalityData = {
         minimal: [
           {
@@ -759,7 +969,7 @@
         ],
       };
 
-      // CELEBRITY INSPIRED OUTFIT DATA
+      // CELEBRITY DATA
       const celebrityData = {
         korean: [
           {
@@ -827,26 +1037,23 @@
         ],
       };
 
-      // TRENDING FASHION DATA
+      // TRENDING DATA
       const trendingData = [
         {
           name: "Modern Monochrome",
           desc: "Try a single color palette with varied textures for a coordinated, sleek look.",
           img: "photo-1490481651871-ab68de25d43d",
         },
-
         {
           name: "Relaxed Denim Styling",
           desc: "Classic denim paired with a fresh top and comfortable accessories.",
           img: "photo-1483985988355-763728e1935b",
         },
-
         {
           name: "Contemporary Fusion",
           desc: "Mix traditional-inspired details with modern silhouettes for a versatile look.",
           img: "photo-1610030469983-98e550d6193c",
         },
-
         {
           name: "Statement Party Look",
           desc: "Build a party outfit around one standout piece and keep the rest balanced.",
@@ -866,29 +1073,30 @@
         return `
         <article class="outfit-card">
 
-          <img
-            src="${image(outfit.img)}"
-            alt="${outfit.name}"
-            loading="lazy">
+            <img
+                src="${image(outfit.img)}"
+                alt="${outfit.name}"
+                loading="lazy"
+            >
 
-          <div class="outfit-info">
+            <div class="outfit-info">
 
-            <span class="tag">${label}</span>
+                <span class="tag">${label}</span>
 
-            <h3>${outfit.name}</h3>
+                <h3>${outfit.name}</h3>
 
-            <p>${outfit.desc}</p>
+                <p>${outfit.desc}</p>
 
-            <button
-              class="favorite-btn"
-              onclick="addFavorite('${key}')">
-              ❤️ Save Favorite
-            </button>
+                <button
+                    class="favorite-btn"
+                    onclick="addFavorite('${key}')">
+                    ❤️ Save Favorite
+                </button>
 
-          </div>
+            </div>
 
         </article>
-      `;
+    `;
       }
 
       // DISPLAY OUTFITS
@@ -902,7 +1110,7 @@
           : '<p class="empty">No outfit ideas found. Try another selection.</p>';
       }
 
-      // OCCASION BASED RECOMMENDATION
+      // OCCASION RECOMMENDATION
       async function recommendOccasion() {
         const occasion = document.getElementById("occasion").value;
         const style = document.getElementById("occasionStyle").value;
@@ -912,14 +1120,21 @@
         status.textContent = "Running Fashion-AI model...";
 
         let aiRecommendation = null;
+
         try {
-          const response = await fetch("/api/ai/recommend", {
+          const response = await fetch(`${API_BASE_URL}/api/ai/recommend`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+            },
             body: JSON.stringify({ occasion, style }),
           });
+
           const data = await response.json();
-          if (response.ok) aiRecommendation = data.recommendation;
+
+          if (response.ok) {
+            aiRecommendation = data.recommendation;
+          }
         } catch (error) {
           console.warn("AI backend unavailable; using local catalog", error);
         }
@@ -927,12 +1142,16 @@
         let items = catalog[occasion].filter((item) =>
           item.styles.includes(style),
         );
-        if (!items.length) items = catalog[occasion];
+
+        if (!items.length) {
+          items = catalog[occasion];
+        }
 
         if (aiRecommendation) {
           status.textContent = `AI result: ${aiRecommendation.name} • ${aiRecommendation.matched_2026_trends.join(" • ")}`;
         } else {
-          status.textContent = "AI service unavailable — showing local catalog recommendations.";
+          status.textContent =
+            "AI service unavailable — showing local catalog recommendations.";
         }
 
         renderOutfits(
@@ -943,7 +1162,7 @@
         );
       }
 
-      // PERSONALITY BASED RECOMMENDATION
+      // PERSONALITY RECOMMENDATION
       function recommendPersonality() {
         const type = document.getElementById("personalityType").value;
 
@@ -962,7 +1181,7 @@
         );
       }
 
-      // CELEBRITY BASED RECOMMENDATION
+      // CELEBRITY RECOMMENDATION
       function recommendCelebrity() {
         const celebrity = document.getElementById("celebrityName").value;
 
@@ -1069,10 +1288,10 @@
 
         if (!favorites.length) {
           el.innerHTML = `
-          <p class="empty">
-            No favorites saved yet.
-            Explore the modules and save outfits you love!
-          </p>
+            <p class="empty">
+                No favorites saved yet.
+                Explore the modules and save outfits you love!
+            </p>
         `;
 
           return;
@@ -1085,30 +1304,31 @@
             if (!item) return "";
 
             return `
-          <article class="outfit-card">
+            <article class="outfit-card">
 
-            <img
-              src="${image(item.img)}"
-              alt="${item.name}"
-              loading="lazy">
+                <img
+                    src="${image(item.img)}"
+                    alt="${item.name}"
+                    loading="lazy"
+                >
 
-            <div class="outfit-info">
+                <div class="outfit-info">
 
-              <span class="tag">Saved favorite</span>
+                    <span class="tag">Saved favorite</span>
 
-              <h3>${item.name}</h3>
+                    <h3>${item.name}</h3>
 
-              <p>${item.desc}</p>
+                    <p>${item.desc}</p>
 
-              <button
-                class="favorite-btn"
-                onclick="removeFavorite('${key}')">
-                ❌ Remove Favorite
-              </button>
+                    <button
+                        class="favorite-btn"
+                        onclick="removeFavorite('${key}')">
+                        ❌ Remove Favorite
+                    </button>
 
-            </div>
+                </div>
 
-          </article>
+            </article>
         `;
           })
           .join("");
@@ -1126,13 +1346,9 @@
 
       // INITIALIZE PAGE
       recommendOccasion();
-
       recommendPersonality();
-
       recommendCelebrity();
-
       showTrending();
-
       showFavorites();
     </script>
   </body>
