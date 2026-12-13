@@ -33,17 +33,15 @@ def get_session_secret():
     secret_path = Path(__file__).with_name(".flask_session_secret")
     try:
         secret = secret_path.read_text(encoding="utf-8").strip()
-    except FileNotFoundError:
-        secret = secrets.token_urlsafe(48)
-        try:
-            with secret_path.open("x", encoding="utf-8") as secret_file:
-                secret_file.write(secret + "\n")
-        except FileExistsError:
-            secret = secret_path.read_text(encoding="utf-8").strip()
+        if secret:
+            return secret
+    except (FileNotFoundError, OSError):
+        pass
 
-    if not secret:
-        raise RuntimeError("The Flask session secret file is empty.")
-    return secret
+    try:
+        return secrets.token_urlsafe(48)
+    except Exception as exc:
+        raise RuntimeError("Unable to initialize Flask session secret") from exc
 
 
 # Initialize Flask
